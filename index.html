@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CP2</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="navbar">
+        <img class="logo" src="assets/img/logo.svg" alt="CP2 Logo">
+        <button id="new-btn">Nova transação</button>
+    </header>
+
+    <main class="container">
+        <section class="dashboard">
+            <div class="card">
+                <div class="header">
+                    <span>Entradas</span>
+                    <img src="assets/img/arrow-up.svg" alt="Seta para cima">
+                </div>
+                <h2 class="value" id="income-value">R$ 0,00</h2>
+            </div>
+
+            <div class="card">
+                <div class="header">
+                    <span>Saídas</span>
+                    <img src="assets/img/arrow-down.svg" alt="Seta para baixo">
+                </div>
+                <h2 class="value" id="expense-value">R$ 0,00</h2>
+            </div>
+
+            <div class="card total">
+                <div class="header">
+                    <span>Total</span>
+                    <img src="assets/img/money-sign.svg" alt="Símbolo de dinheiro">
+                </div>
+                <h2 class="value" id="balance-value">R$ 0,00</h2>
+            </div>
+        </section>
+
+        <section class="search">
+            <input type="text" placeholder="Busque uma transação" id="search-input">
+            <button id="search-btn">
+                <img src="assets/img/search.svg" alt="Buscar">
+                <span>Buscar</span>
+            </button>
+        </section>
+
+        <section class="table">
+            <table>
+                <tbody id="transactions-table">
+                    <!-- As transações serão inseridas aqui dinamicamente -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <div id="transaction-modal">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h2>Nova transação</h2>
+                <img src="assets/img/close.svg" alt="Fechar" id="close-btn" style="cursor: pointer;">
+            </header>
+
+            <form id="transaction-form">
+                <input class="input-form" type="text" placeholder="Descrição" id="description-input" required> 
+                <input class="input-form" type="number" placeholder="Preço" id="amount-input" required> 
+                <input class="input-form" type="text" placeholder="Categoria" id="category-input" required> 
+
+                <div class="transaction-type"> 
+                    <button type="button" id="income-btn" class="type-btn">
+                        <img src="assets/img/arrow-up.svg" alt="">
+                        <span>Entrada</span>
+                    </button>
+
+                    <button type="button" id="expense-btn" class="type-btn">
+                        <img src="assets/img/arrow-down.svg" alt="">
+                        <span>Saída</span>
+                    </button>
+                </div>
+
+                <button type="submit" id="submit-btn">Cadastrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="assets/js/index.js" defer></script>
+</body>
+</html>
